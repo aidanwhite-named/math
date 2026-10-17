@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="방정식, 초기조건, 삼체 궤도와 3차원 유체를 직접 탐색하는 수학 실험실">
+  <title>수학 실험실 · Math Room</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">∿</span><span>수학 실험실<small>MATH ROOM</small></span></a><div class="top-note"><span class="online-dot"></span>내 브라우저에서 계산<span class="version">v1.0 · 로컬</span></div></header>
+  <div class="app-shell">
+    <aside class="sidebar"><div class="eyebrow">EXPLORE / 실험 선택</div><nav id="experiments" aria-label="수학 실험"></nav><div class="sidebar-bottom">규칙을 고르고,<br>하나의 값을 바꾸고,<br>결과를 관찰하세요.<a href="README.md">사용법 · 확장 방법 ↗</a></div></aside>
+    <main id="main"><div id="experiment-host"></div><noscript>시뮬레이터를 실행하려면 브라우저에서 JavaScript를 켜주세요.</noscript></main>
+  </div>
+  <footer>수치 시뮬레이션은 해를 근사합니다. 화면의 패턴 자체가 수학적 증명을 의미하지는 않습니다.</footer>
+  <script src="vendor/d3.min.js"></script>
+  <script src="vendor/three.min.js"></script>
+  <script src="js/shared/namespace.js"></script>
+  <script src="js/shared/ui.js"></script>
+  <script src="js/shared/scene3d.js"></script>
+  <script src="js/models/ode.js"></script>
+  <script src="js/models/three-body.js"></script>
+  <script src="js/models/fluid2d.js"></script>
+  <script src="js/models/fluid3d.js"></script>
+  <script src="js/experiments/ode.js"></script>
+  <script src="js/experiments/functions.js"></script>
+  <script src="js/experiments/graphs.js"></script>
+  <script src="js/experiments/three-body.js"></script>
+  <script src="js/experiments/fluid2d.js"></script>
+  <script src="js/experiments/fluid3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
