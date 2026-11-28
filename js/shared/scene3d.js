@@ -1,16 +1,18 @@
 (() => {
 class SceneView {
-  constructor(host) {
+  // options: frame (box/grid/axes), labels [[text,[x,y,z],className?]], ariaLabel, distance
+  constructor(host,options={}) {
+    const o={frame:true,ariaLabel:'마우스나 터치로 회전할 수 있는 3차원 유체',distance:2.8,labels:[['x',[-.2,-.5,-.5]],['y',[-.5,-.2,-.5]],['z',[-.5,-.5,-.2]]],...options};
     if(!window.THREE)throw new Error('3D 라이브러리를 불러올 수 없습니다. vendor 폴더를 확인하세요.');
     this.host=host;this.abort=new AbortController();this.scene=new THREE.Scene();
     this.camera=new THREE.PerspectiveCamera(42,1,.01,30);this.camera.up.set(0,0,1);
     this.renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});this.renderer.setPixelRatio(Math.min(devicePixelRatio,2));this.renderer.setClearColor(0x0e1928);host.append(this.renderer.domElement);
-    this.renderer.domElement.setAttribute('aria-label','마우스나 터치로 회전할 수 있는 3차원 유체');this.renderer.domElement.setAttribute('role','img');
-    this.azimuth=-.9;this.elevation=.48;this.distance=2.8;
-    const box=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1,1,1)),new THREE.LineBasicMaterial({color:0x405a79,transparent:true,opacity:.7}));this.scene.add(box);
+    this.renderer.domElement.setAttribute('aria-label',o.ariaLabel);this.renderer.domElement.setAttribute('role','img');
+    this.azimuth=-.9;this.elevation=.48;this.distance=o.distance;
+    if(o.frame){const box=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1,1,1)),new THREE.LineBasicMaterial({color:0x405a79,transparent:true,opacity:.7}));this.scene.add(box);
     const grid=new THREE.GridHelper(1,8,0x30465f,0x1e3046);grid.rotation.x=Math.PI/2;grid.position.z=-.5;this.scene.add(grid);
-    const axes=new THREE.AxesHelper(.23);axes.position.set(-.5,-.5,-.5);this.scene.add(axes);
-    this.axisLabels=[];for(const [label,point]of [['x',[-.2,-.5,-.5]],['y',[-.5,-.2,-.5]],['z',[-.5,-.5,-.2]]]){const el=document.createElement('span');el.className='axis-label';el.textContent=label;host.append(el);this.axisLabels.push({el,point:new THREE.Vector3(...point)});}
+    const axes=new THREE.AxesHelper(.23);axes.position.set(-.5,-.5,-.5);this.scene.add(axes);}
+    this.axisLabels=[];for(const [label,point,cls]of o.labels){const el=document.createElement('span');el.className='axis-label'+(cls?' '+cls:'');el.textContent=label;host.append(el);this.axisLabels.push({el,point:new THREE.Vector3(...point)});}
     const hint=document.createElement('div');hint.className='scene-hint';hint.textContent='드래그로 회전 · 휠 / + −로 확대';host.append(hint);
     const position=document.createElement('div');position.className='camera-controls-position';const controls=document.createElement('div');controls.className='camera-controls';position.append(controls);
     for(const [name,fn] of [['정면',()=>{this.azimuth=-Math.PI/2;this.elevation=0;}],['위에서',()=>{this.azimuth=-Math.PI/2;this.elevation=Math.PI/2-.001;}],['입체',()=>{this.azimuth=-.9;this.elevation=.48;}],['+',()=>this.distance=Math.max(1.1,this.distance*.85)],['−',()=>this.distance=Math.min(4,this.distance/ .85)]])controls.append(MathRoom.ui.button(name,()=>{fn();this.draw();}));host.append(position);

@@ -15,3 +15,9 @@
 .graph-mode{max-width:480px;margin:0 0 22px}.graph-mode .field{margin:0}.graph-mode select{background:var(--surface)}
 .flow-history{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}.flow-history-panel{min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}.flow-history-panel h3{font-size:12px;font-weight:600;margin:14px 18px 0}
 .flow-history svg text{font-size:11px;fill:var(--sub)}
+.sine-circle-stage{padding:8px 0}.sine-circle-hit{cursor:crosshair}
+.sine-circle-stage .circle-angle-text{fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+@media(max-width:900px){nav{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}}
+
+.swatch.purple{background:var(--purple)}.rotation-stage{padding:8px 0}.rotation-stage .rotation-angle-text{fill:var(--ink);font-weight:650;paint-order:stroke;stroke:var(--surface);stroke-width:3px}.rotation-stage .rotation-point-label{fill:var(--ink)}
+.axis-label.axis-tick{font-size:10px;color:#7f97b6;transform:translate(-50%,3px)}.axis-label.root-label{color:#7ee2b8;font-weight:650;transform:translate(-50%,-120%)}
